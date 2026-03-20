@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة الطالب محور التعلم · المسار التفاعلي</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* --- الأساسيات --- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f9fbfd;
+      color: #1e2f4e;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    .container { width: 90%; max-width: 1300px; margin: 0 auto; padding: 0 20px; }
+
+    /* --- الهيدر --- */
+    header {
+      background: linear-gradient(135deg, #0b2a4f 0%, #123b6e 100%);
+      color: white;
+      padding: 20px 0;
+      box-shadow: 0 10px 30px rgba(0, 20, 40, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 5px solid #ffb347;
+    }
+
+    .header-content { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; }
+    
+    .logo h1 { font-size: 1.8rem; font-weight: 700; margin: 0; letter-spacing: -0.5px; }
+    .logo h1 span { color: #ffb347; font-weight: 800; }
+    .logo p { font-size: 0.9rem; opacity: 0.85; margin: 0; }
+
+    .header-btn {
+      background-color: #ffb347;
+      color: #0b2a4f;
+      padding: 10px 25px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      font-size: 0.9rem;
+    }
+
+    .header-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+    /* --- الهيرو (Hero) --- */
+    .hero {
+      background: linear-gradient(to left, #e8f0fe, #f9fbfd);
+      padding: 60px 0;
+      border-bottom: 1px solid #d9e2ef;
+      text-align: center;
+    }
+
+    .hero h2 { font-size: 2.5rem; font-weight: 800; color: #0b2a4f; margin-bottom: 15px; }
+    .hero p { font-size: 1.2rem; color: #4a5f7a; max-width: 700px; margin: 0 auto; }
+
+    /* --- الشبكة والبطاقات --- */
+    .section-title { text-align: center; margin: 60px 0 40px; }
+    .section-title h3 { font-size: 2rem; font-weight: 700; color: #0b2a4f; margin-bottom: 10px; }
+    .section-title p { color: #4a5f7a; }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 25px rgba(11, 42, 79, 0.08);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      border: 1px solid #eef3f9;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(11, 42, 79, 0.15); border-color: #ffb347; }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 5px; height: 100%;
+      background: #ffb347;
+      opacity: 0;
+      transition: 0.3s;
+    }
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      background: #f0f7ff;
+      width: 70px; height: 70px;
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      color: #ffb347; font-size: 2.5rem; margin-bottom: 20px;
+      transition: 0.3s;
+    }
+    .card:hover .card-icon { background: #ffb347; color: white; transform: rotateY(180deg); }
+
+    .card h4 { font-size: 1.5rem; margin-bottom: 10px; color: #0b2a4f; }
+    .card p { color: #666; font-size: 0.95rem; margin-bottom: 20px; flex-grow: 1; }
+    
+    .card-action {
+      margin-top: auto;
+      color: #0b2a4f; font-weight: 700; text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    /* --- النافذة المنبثقة (Modal) --- */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(11, 42, 79, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.active { display: flex; opacity: 1; }
+
+    .modal-container {
+      background: white;
+      width: 95%; max-width: 900px;
+      height: 90vh;
+      border-radius: 25px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      animation: slideUp 0.4s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 20px 30px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f9fbfd;
+    }
+
+    .modal-title h3 { color: #0b2a4f; font-size: 1.4rem; margin: 0; }
+    .modal-badge { background: #eef3f9; color: #0b2a4f; padding: 5px 12px; border-radius: 15px; font-size: 0.8rem; font-weight: 700; }
+    
+    .close-btn {
+      background: #ffecec; color: #d32f2f; border: none; width: 40px; height: 40px;
+      border-radius: 50%; cursor: pointer; font-size: 1.2rem; transition: 0.2s;
+    }
+    .close-btn:hover { background: #d32f2f; color: white; }
+
+    /* --- نظام الصفحات داخل المودال (Wizard) --- */
+    .modal-body { flex: 1; overflow-y: auto; padding: 30px; position: relative; }
+
+    .step-page { display: none; animation: fadeIn 0.5s; }
+    .step-page.active { display: block; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+
+    .page-content h4 { color: #0b2a4f; font-size: 1.4rem; margin-bottom: 15px; border-right: 4px solid #ffb347; padding-right: 15px; }
+    .page-content p, .page-content li { color: #444; margin-bottom: 15px; font-size: 1.05rem; }
+    .page-content ul { padding-right: 20px; }
+    .page-content li { margin-bottom: 10px; }
+    
+    .activity-box {
+      background: #f0f7ff; border: 1px dashed #0b2a4f; padding: 20px; border-radius: 15px; margin: 20px 0;
+    }
+    .activity-box h5 { color: #0b2a4f; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+
+    .modal-footer {
+      padding: 20px 30px;
+      border-top: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+    }
+
+    .step-indicator {
+      display: flex; gap: 8px;
+    }
+    .step-dot {
+      width: 12px; height: 12px; border-radius: 50%; background: #ddd; transition: 0.3s;
+    }
+    .step-dot.active { background: #ffb347; transform: scale(1.2); }
+    .step-dot.completed { background: #0b2a4f; }
+
+    .nav-btn {
+      padding: 10px 25px; border-radius: 30px; border: none; cursor: pointer;
+      font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 1rem;
+      transition: 0.3s; display: flex; align-items: center; gap: 8px;
+    }
+    .btn-prev { background: #eef3f9; color: #666; }
+    .btn-prev:hover { background: #dce6f2; }
+    .btn-next { background: #0b2a4f; color: white; }
+    .btn-next:hover { background: #ffb347; color: #0b2a4f; }
+    .btn-submit { background: #25D366; color: white; } /* لون واتساب */
+    .btn-submit:hover { background: #128C7E; }
+
+    /* --- النماذج (Forms) --- */
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #0b2a4f; }
+    .form-control {
+      width: 100%; padding: 12px 15px; border: 2px solid #eef3f9;
+      border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 1rem;
+      transition: 0.3s;
+    }
+    .form-control:focus { border-color: #ffb347; outline: none; background: #fffdf5; }
+
+    /* --- Toast Notification --- */
+    .toast {
+      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: #333; color: white; padding: 15px 30px; border-radius: 50px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2); z-index: 2000;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.success { background: #25D366; }
+    .toast.error { background: #e74c3c; }
+
+    /* --- Footer --- */
+    footer { background: #0b2a4f; color: white; padding: 40px 0; text-align: center; border-top: 5px solid #ffb347; margin-top: 50px; }
+
+    /* --- Mobile Tweaks --- */
+    @media (max-width: 768px) {
+      .modal-container { height: 100vh; width: 100%; border-radius: 0; }
+      .hero h2 { font-size: 1.8rem; }
+      .modal-footer { padding: 15px; }
+      .nav-btn { padding: 8px 16px; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-content">
+    <div class="logo">
+      <h1>الطالب <span>محور التعلم</span></h1>
+      <p>منصة التطوير المهني للغة العربية</p>
+    </div>
+    <a href="#" class="header-btn" onclick="showToast('يمكنك التسجيل من خلال أي نشاط أدناه', 'info')"><i class="fas fa-user-plus"></i> حساب جديد</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h2>رحلة تطوير مهنية <i style="color: #ffb347;">شاملة</i></h2>
+    <p>اختر المسار التعليمي، أكمل الخطوات الخمسة التفاعلية لكل وحدة، وسجل إنجازك مباشرة عبر الواتساب.</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="section-title">
+    <h3>المسارات التدريبية</h3>
+    <p>اضغط على البطاقة لبدء الورشة التفاعلية (5 مراحل لكل بطاقة)</p>
+  </div>
+
+  <div class="cards-grid" id="cardsGrid">
+    <!-- سيتم توليد البطاقات هنا عبر JavaScript للحفاظ على تنظيم الكود -->
+  </div>
+</div>
+
+<!-- الهيكل الأساسي للمودال (يخفي ويظهر عند الحاجة) -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-container">
+    <div class="modal-header">
+      <div class="modal-title">
+        <h3 id="modalTitle">عنوان المسار</h3>
+        <span class="modal-badge" id="modalTag">استراتيجية</span>
+      </div>
+      <button class="close-btn" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="modal-body" id="modalBody">
+      <!-- محتوى الصفحات الديناميكي -->
+    </div>
+
+    <div class="modal-footer">
+      <div class="step-indicator" id="stepIndicator">
+        <div class="step-dot active"></div>
+        <div class="step-dot"></div>
+        <div class="step-dot"></div>
+        <div class="step-dot"></div>
+        <div class="step-dot"></div>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button class="nav-btn btn-prev" id="prevBtn" onclick="changeStep(-1)" style="visibility: hidden;">
+            <i class="fas fa-arrow-right"></i> السابق
+        </button>
+        <button class="nav-btn btn-next" id="nextBtn" onclick="changeStep(1)">
+            التالي <i class="fas fa-arrow-left"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- إشعار منبثق -->
+<div class="toast" id="toast">
+  <i class="fas fa-info-circle"></i>
+  <span id="toastMsg">رسالة التنبيه</span>
+</div>
+
+<footer>
+  <div class="container">
+    <p>© 2025 منصة "الطالب محور التعلم" — جميع الحقوق محفوظة</p>
+    <p style="font-size: 0.9rem; opacity: 0.7; margin-top: 10px;">تواصل معنا للدعم الفني</p>
+  </div>
+</footer>
+
+<script>
+  /* --- قاعدة البيانات للمحتوى التعليمي (6 بطاقات × 5 صفحات) --- */
+  const modulesData = [
+    {
+      id: 1,
+      icon: 'fa-user-graduate',
+      tag: 'محور العملية',
+      title: 'الطالب في القلب',
+      desc: 'تحويل الفصل إلى بيئة تعلم متمحورة حول المتعلم.',
+      pages: [
+        {
+          title: 'مقدمة: الفلسفة والتوجه',
+          content: `
+            <p>في هذا المسار، سنتعرف على كيفية الانتقال من "التعليم كتلقين" إلى "التعلم كاكتشاف". الطالب ليس وعاءً للمعرفة، بل شريك في بنائها.</p>
+            <div class="activity-box">
+              <h5><i class="fas fa-eye"></i> أهداف المسار:</h5>
+              <ul>
+                <li>فهم الفرق بين التمركز حول المعلم والطالب.</li>
+                <li>تصميم أنشطة تدمج الخبرات السابقة للطالب.</li>
+                <li>تمكين الطالب من اختيار أدوات تعلمه.</li>
+              </ul>
+            </div>
+          `
+        },
+        {
+          title: 'تمرين: تحليل الدرس',
+          content: `
+            <p>اقرأ السيناريو التالي وحلل:</p>
+            <div class="activity-box">
+              <h5>السيناريو:</h5>
+              <p>"دخل المعلم وبدأ بشرح قاعدة النصب فوراً، والطلاب ينسخون بدون تدخل."</p>
+              <h5><i class="fas fa-pen"></i> المطلوب:</h5>
+              <p>كيف تحول هذا السيناريو ليكون متمحوراً حول الطالب؟ اكتب ثلاثة تعديلات مقترحة.</p>
+            </div>
+          `
+        },
+        {
+          title: 'ورشة عمل: صمم نشاطك',
+          content: `
+            <p>سنقوم الآن بتصميم "بطاقة نشاط" تعتمد على اهتمامات الطلاب.</p>
+            <ul>
+              <li>اختر درساً من المنهج.</li>
+              <li>صغه في شكل "لغز" أو "مشكلة" يحتاج الطالب لحلها.</li>
+              <li>حدد دور الطالب (مستكشف، باحث، قائد).</li>
+            </ul>
+            <div class="activity-box" style="background:#fff; border-style: solid;">
+              <h5>نموذج:</h5>
+              <p>بدلاً من: عرف الفاعل. <br> قل: من قام بالفعل في الجملة التالية؟ ولماذا؟</p>
+            </div>
+          `
+        },
+        {
+          title: 'دراسة حالة: صف لا نسخ فيه',
+          content: `
+            <p>حالة مدرس اللغة العربية "أحمد" الذي ألغى الكتاب المقرر لمدة أسبوع وطلب من طلابه إحضار قصص من تراثهم الشعبي وتدوينها بلغتهم الخاصة.</p>
+            <div class="activity-box">
+              <h5><i class="fas fa-question-circle"></i> للنقاش:</h5>
+              <p>ما أثر هذه الخطوة على التعلم الذاتي؟ وكيف قاس المعلم نجاح التجربة؟</p>
+            </div>
+          `
+        },
+        {
+          title: 'التسليم والاعتماد',
+          content: `
+            <p>لإتمام مسار "الطالب في القلب" والحصول على شهادة المشاركة، يرجى إدخال بياناتك لإرسال التقرير النهائي.</p>
+            <div class="form-group">
+              <label>البريد الإلكتروني (لإرسال الشهادة)</label>
+              <input type="email" id="userEmail" class="form-control" placeholder="example@email.com">
+            </div>
+            <p style="font-size: 0.9rem; color: #666;">سيتم تحويلك إلى الواتساب لإرسال الحل.</p>
+          `
+        }
+      ]
+    },
+    {
+      id: 2,
+      icon: 'fa-brain',
+      tag: 'مهارات عليا',
+      title: 'تفكير نقدي',
+      desc: 'أدوات لتحليل النصوص ومناقشة القضايا بعمق.',
+      pages: [
+        {
+          title: 'مقدمة: ما هو التفكير الناقد؟',
+          content: `<p>التفكير الناقد هو القدرة على تحليل المعلومات وتقييمها objectively. في اللغة العربية، يعني ذلك ألا نقبل النصوص مسلمة، بل نسأل: لماذا؟ كيف؟ ولمن؟</p>`
+        },
+        {
+          title: 'تمرين: التمييز بين الحقيقة والرأي',
+          content: `
+            <div class="activity-box">
+              <h5>اقرأ الجمل التالية وحدد (حقيقة) أو (رأي):</h5>
+              <ol>
+                <li>الشعر الجاهلي أصدق مصدر لدراسة اللغة.</li>
+                <li>بلغ عدد قصائد المعلقات سبعاً.</li>
+                <li>لغة الضاد هي أجمل لغات العالم.</li>
+              </ol>
+            </div>
+          `
+        },
+        {
+          title: 'ورشة عمل: خريطة المناقشة',
+          content: `<p>تصميم أسئلة لا إجابة محددة لها (Open-ended questions) تشجع الطالب على التأمل والتفكير بدلاً من الحفظ.</p>`
+        },
+        {
+          title: 'دراسة حالة: جدل لغوي',
+          content: `<p>تحليل خلاف أدبي معروف (مثل مسألة القدماء والمحدثين) وكيف يمكن للطالب أن يتبنى موقفاً منهجياً من القضية.</p>`
+        },
+        {
+          title: 'التسليم والاعتماد',
+          content: `
+            <p>أكملت وحدة التفكير النقدي. سجل بريدك الإلكتروني لتوثيق المشاركة.</p>
+            <div class="form-group">
+              <label>البريد الإلكتروني</label>
+              <input type="email" id="userEmail" class="form-control" placeholder="example@email.com">
+            </div>
+          `
+        }
+      ]
+    },
+    {
+      id: 3,
+      icon: 'fa-lightbulb',
+      tag: 'تعبير حر',
+      title: 'إبداع بلا حدود',
+      desc: 'تحويل حصص التعبير إلى مختبرات للإنتاج الأدبي.',
+      pages: [
+        { title: 'مقدمة: كسر الجمود', content: '<p>كيف نحول الخوف من الكتابة إلى شغف بالإبداع؟ الإبداع يأتي من البيئة الآمنة والمحفزة.</p>' },
+        { title: 'تمرين: الكتابة العشوائية', content: '<div class="activity-box"><h5>مهمة:</h5><p>اكتب فقرة لا تقل عن 5 أسطر تحتوي على (كتاب، قهوة، مطر، حلم) دون ربط منطقي مسبق.</p></div>' },
+        { title: 'ورشة عمل: كتابة القصة القصيرة', content: '<p>عناصر القصة: الشخصية، العقدة، الحل. سنقوم ببناء مسودة لقصة من خيال الطلاب.</p>' },
+        { title: 'دراسة حالة: من قارئ إلى كاتب', content: '<p>قصة طالب كان ضعيفاً في التعبير فتحول إلى كاتب قصة قصيرة منشورة في المدرسة عبر أسلوب "الكتابة الحرة".</p>' },
+        { title: 'التسليم والاعتماد', content: '<p>سجل بياناتك لتوثيق وحدة الإبداع.<br><input type="email" id="userEmail" class="form-control" style="margin-top:10px" placeholder="example@email.com"></p>' }
+      ]
+    },
+    {
+      id: 4,
+      icon: 'fa-people-arrows',
+      tag: 'تفاعل ديناميكي',
+      title: 'تعلّم نشط',
+      desc: 'استراتيجيات التدريس التي تجعل الصص يفيض حركة.',
+      pages: [
+        { title: 'مقدمة: التعلم النشط', content: '<p>الطالب يتعلم عن طريق الفعل. المشاركة، الحركة، والعمل الجماعي.</p>' },
+        { title: 'تمرين: فكر وزاوج شارك', content: '<div class="activity-box"><h5>تطبيق عملي:</h5><p>كيف تطبق استراتيجية "فكر، زاوج، شارك" في درس القواعد؟</p></div>' },
+        { title: 'ورشة عمل: لعب الأدوار', content: '<p>تحويل نص أدبي إلى مسرحية قصيرة يقوم بها الطلاب لتعزيز الفهم العميق.</p>' },
+        { title: 'دراسة حالة: الفصل المقلوب', content: '<p>تجربة معلم طلب من طلابه مشاهدة فيديو الدرس في المنزل، وقام وقت الحصة بتطبيق الأنشطة فقط.</p>' },
+        { title: 'التسليم والاعتماد', content: '<p>سجل بياناتك لتوثيق وحدة التعلم النشط.<br><input type="email" id="userEmail" class="form-control" style="margin-top:10px" placeholder="example@email.com"></p>' }
+      ]
+    },
+    {
+      id: 5,
+      icon: 'fa-project-diagram',
+      tag: 'تعاون منتج',
+      title: 'مشاريع جماعية',
+      desc: 'من الفكرة حتى التنفيذ: مشاريع لغوية متكاملة.',
+      pages: [
+        { title: 'مقدمة: التعلم القائم على المشاريع', content: '<p>المشروع هو الحلقة المفقودة التي تربط النظرية بالتطبيق.</p>' },
+        { title: 'تمرين: مخطط غانط', content: '<p>تقسيم المشروع إلى مهام فرعية وتوزيعها على أفراد المجموعة.</p>' },
+        { title: 'ورشة عمل: إعداد مجلة صفية', content: '<p>خطوات إخراج مجلة أدبية لغوية داخل الصف: التحرير، التصميم، الطباعة.</p>' },
+        { title: 'دراسة حالة: بودكاست "صوتنا"', content: '<p>كيف نفذ فصل طلابي مشروع بودكاست (بودكاست) لمناقشة القضايا المجتمعية بلغة سليمة.</p>' },
+        { title: 'التسليم والاعتماد', content: '<p>سجل بياناتك لتوثيق وحدة المشاريع.<br><input type="email" id="userEmail" class="form-control" style="margin-top:10px" placeholder="example@email.com"></p>' }
+      ]
+    },
+    {
+      id: 6,
+      icon: 'fa-star',
+      tag: 'تغذية راجعة',
+      title: 'تقويم من أجل التعلّم',
+      desc: 'أدوات تقويم حديثة تتجاوز الامتحانات التقليدية.',
+      pages: [
+        { title: 'مقدمة: فلسفة التقويم', content: '<p>التقويم ليس للعقاب، بل للتحسين. من التقويم "للتعلم" (Assessment for Learning).</p>' },
+        { title: 'تمرين: قوائم الرصد', content: '<p>تصميم قائمة رصد (Rubric) بسيطة لتقييم موضوع تعبير.</p>' },
+        { title: 'ورشة عمل: ملف الإنجاز', content: '<p>كيف يساعد الطالب في جمع أفضل أعماله خلال الفصل الدراسي؟</p>' },
+        { title: 'دراسة حالة: التقييم الذاتي', content: '<p>تجربة السماح للطلاب بتقييم بعضهم البعض وتأثير ذلك على رفع المسؤولية.</p>' },
+        { title: 'التسليم والاعتماد', content: '<p>سجل بياناتك لتوثيق وحدة التقويم.<br><input type="email" id="userEmail" class="form-control" style="margin-top:10px" placeholder="example@email.com"></p>' }
+      ]
+    }
+  ];
+
+  /* --- متغيرات الحالة (State) --- */
+  let currentModule = null;
+  let currentStep = 0;
+
+  /* --- توليد البطاقات في الصفحة --- */
+  const cardsGrid = document.getElementById('cardsGrid');
+  
+  modulesData.forEach(mod => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.onclick = () => openModule(mod.id);
+    card.innerHTML = `
+      <div class="card-icon"><i class="fas ${mod.icon}"></i></div>
+      <span class="card-tag">${mod.tag}</span>
+      <h4>${mod.title}</h4>
+      <p>${mod.desc}</p>
+      <div class="card-action">
+        ابدأ الورشة <i class="fas fa-arrow-left"></i>
+      </div>
+    `;
+    cardsGrid.appendChild(card);
+  });
+
+  /* --- دوال التحكم بالمودال --- */
+  const modalOverlay = document.getElementById('modalOverlay');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalTag = document.getElementById('modalTag');
+  const modalBody = document.getElementById('modalBody');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const stepIndicator = document.getElementById('stepIndicator');
+
+  function openModule(id) {
+    currentModule = modulesData.find(m => m.id === id);
+    currentStep = 0;
+    
+    // تحديث البيانات
+    modalTitle.innerText = currentModule.title;
+    modalTag.innerText = currentModule.tag;
+    
+    renderStep();
+    updateControls();
+    
+    // إظهار المودال
+    modalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden'; // منع التمرير في الخلفية
+  }
+
+  function closeModal() {
+    modalOverlay.classList.remove('active');
+    document.body.style.overflow = 'auto';
+  }
+
+  function renderStep() {
+    const page = currentModule.pages[currentStep];
+    
+    // محتوى الصفحة
+    modalBody.innerHTML = `
+      <div class="step-page active">
+        <div class="page-content">
+          <h4>${page.title}</h4>
+          ${page.content}
+        </div>
+      </div>
+    `;
+
+    // تحديث النقاط
+    const dots = stepIndicator.children;
+    for(let i=0; i<dots.length; i++) {
+      dots[i].className = 'step-dot';
+      if(i === currentStep) dots[i].classList.add('active');
+      if(i < currentStep) dots[i].classList.add('completed');
+    }
+  }
+
+  function changeStep(direction) {
+    // إذا كنا في الصفحة الأخيرة (الإرسال) نتجاز التحقق عند الضغط على التالي
+    if (currentStep === 4 && direction === 1) {
+      submitToWhatsApp();
+      return;
+    }
+
+    const newStep = currentStep + direction;
+    if (newStep >= 0 && newStep < currentModule.pages.length) {
+      currentStep = newStep;
+      renderStep();
+      updateControls();
+    }
+  }
+
+  function updateControls() {
+    // زر السابق
+    prevBtn.style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+
+    // زر التالي / الإرسال
+    if (currentStep === 4) { // صفحة التسليم
+      nextBtn.className = 'nav-btn btn-submit';
+      nextBtn.innerHTML = 'إرسال للواتساب <i class="fab fa-whatsapp"></i>';
+    } else {
+      nextBtn.className = 'nav-btn btn-next';
+      nextBtn.innerHTML = 'التالي <i class="fas fa-arrow-left"></i>';
+    }
+  }
+
+  /* --- منطق الإرسال للواتساب --- */
+  function submitToWhatsApp() {
+    const emailInput = document.getElementById('userEmail');
+    const email = emailInput.value.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email)) {
+      showToast('الرجاء إدخال بريد إلكتروني صحيح', 'error');
+      emailInput.focus();
+      emailInput.style.borderColor = '#e74c3c';
+      return;
+    }
+
+    // إعداد الرسالة
+    const message = `*تسجيل نشاط جديد في منصة "الطالب محور التعلم"*%0a%0a` +
+                    `🔹 *المسار:* ${currentModule.title}%0a` +
+                    `📧 *البريد الإلكتروني:* ${email}%0a` +
+                    `📅 *التاريخ:* ${new Date().toLocaleDateString('ar-EG')}%0a%0a` +
+                    `يرجى تأكيد الاستلام وإرسال شهادة المشاركة.`;
+
+    // الرابط المباشر (استخدمت رابط API القياسي لضمان عمل الرسالة النصية)
+    // رقم الهاتف: 962777329430
+    const whatsappUrl = `https://wa.me/962777329430?text=${message}`;
+
+    // فتح الرابط في نافذة جديدة
+    window.open(whatsappUrl, '_blank');
+    
+    showToast('جاري تحويلك إلى الواتساب...', 'success');
+    setTimeout(closeModal, 2000);
+  }
+
+  /* --- أدوات مساعدة (Toasts) --- */
+  function showToast(msg, type = 'info') {
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+    
+    toast.className = `toast ${type}`;
+    toastMsg.innerText = msg;
+    toast.classList.add('show');
+
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3000);
+  }
+
+  // إغلاق المودال عند الضغط في الخارج
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) closeModal();
+  });
+
+</script>
+
+</body>
+</html>
